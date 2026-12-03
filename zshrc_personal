@@ -2,8 +2,12 @@
 # ln -s ~/Kuweta/configs/zshrc_personal ~/.zshrc_jam
 #
 
-
+export EDITOR=vim
+export VISUAL=gvim
 cdpath=(. $HOME $HOME/Kuweta)
+
+#
+path+=($HOME/Local/NetLogo/current/bin $HOME/Local/NetLogo/current)
 
 #-------------------------------------------------------------------------------
 # aliases
