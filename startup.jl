@@ -1,6 +1,9 @@
+using Dates
 using OhMyREPL
 
-OhMyREPL.input_prompt!("> ", :magenta)
-OhMyREPL.output_prompt!(">> ", :red)
+input_prompt() = "Julia [$(Dates.format(now(), "HH:MM:SS"))] > "
 
-count(x) = length(collect(x))
+atreplinit() do repl
+  OhMyREPL.input_prompt!(input_prompt)
+  OhMyREPL.output_prompt!("Output: \n", :red)
+end
