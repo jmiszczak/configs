@@ -6,8 +6,11 @@ export EDITOR=vim
 export VISUAL=gvim
 cdpath=(. $HOME $HOME/Kuweta)
 
-#
+#------------------------------------------------------------------------------
+# NetLogo https://www.netlogo.org/
 path+=($HOME/Local/NetLogo/current/bin $HOME/Local/NetLogo/current)
+# Arturo https://arturo-lang.io/
+path+=($HOME/.arturo/bin)
 
 #-------------------------------------------------------------------------------
 # aliases
@@ -27,12 +30,12 @@ alias gr='gvim --servername GVIM --remote-tab'
 
 ae() {
   . ~/VEnvs/$1/bin/activate
-  echo "[INFO] Activating virtual environement $VIRTUAL_ENV"
+  echo "[INFO] Activating virtual environment $VIRTUAL_ENV"
 }
 
 de() {
   deactivate
-  echo "[INFO] Deactivating virtual environement $VIRTUAL_ENV"
+  echo "[INFO] Deactivating virtual environment $VIRTUAL_ENV"
 }
 
 
