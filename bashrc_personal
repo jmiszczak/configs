@@ -20,6 +20,9 @@ export MANPATH=/home/jam/Local/share/man:$MANPATH
 # python environment
 export PYTHONSTARTUP=$HOME/.pythonstartup
 
+# Go
+export PATH=$PATH:$HOME/go/bin
+
 #
 # qcl
 #
@@ -88,18 +91,18 @@ export PATH=$PATH:$HOME/Local/zig/current
 #
 # AMPL
 #
-#export PATH=/home/jam/Local/AMPL/ampl.linux-intel64:/home/jam/Local/AMPL/amplide:$PATH
+#export PATH=$HOME/Local/AMPL/ampl.linux-intel64:$HOME/Local/AMPL/amplide:$PATH
 
 #
 # CPLEX
 #
-#export PATH=/home/jam/Local/ILOG/CPLEX_Studio201/opl/oplide:$PATH
-#export PATH=/home/jam/Local/ILOG/CPLEX_Studio201/cplex/bin/x86-64_linux:$PATH
+#export PATH=$HOME/Local/ILOG/CPLEX_Studio201/opl/oplide:$PATH
+#export PATH=$HOME/Local/ILOG/CPLEX_Studio201/cplex/bin/x86-64_linux:$PATH
 
 #
 # Android
 #
-#export PATH=/home/jam/Android/Sdk/platform-tools:$PATH
+#export PATH=$HOME/Android/Sdk/platform-tools:$PATH
 
 
 #-------------------------------------------------------------------------------
@@ -204,13 +207,13 @@ de() {
 # add LaTeX files to git
 addTeXpics() {
   if [ -z $1 ]; then
-    echo "[Error] Please provide .tex file!"
-    echo "Nothing added!"
+    echo "[ERROR] Please provide .tex file!"
+    echo "[INF0] Nothing added!"
   else
     lf=`basename $1 .tex`.log
     fs=`cat $lf  | grep \<use | sed s/\<use\ //g | sed s/\>//g`
     for f in $fs ; do 
-      echo "[INFO] Adding" $f
+      echo "[INF] Adding" $f
       echo "git add -f $f"
       git add -f $f
     done
@@ -248,7 +251,6 @@ createTgzForArxiv() {
 function purgeRC() {
   sudo apt purge `dpkg -l | grep ^rc | gawk '{print $2}'`
 }
-
 
 # for experimenting with local OpenSSL instalation
 export OPENSSL_VERSION=3.5.0
