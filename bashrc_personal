@@ -20,6 +20,9 @@ export MANPATH=/home/jam/Local/share/man:$MANPATH
 # python environment
 export PYTHONSTARTUP=$HOME/.pythonstartup
 
+# Go
+export PATH=$PATH:$HOME/go/bin
+
 #
 # qcl
 #

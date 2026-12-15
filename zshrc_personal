@@ -8,6 +8,7 @@ cdpath=(. $HOME $HOME/Kuweta)
 
 #
 path+=($HOME/Local/NetLogo/current/bin $HOME/Local/NetLogo/current)
+path+=($HOME/go/bin)
 
 #-------------------------------------------------------------------------------
 # aliases
